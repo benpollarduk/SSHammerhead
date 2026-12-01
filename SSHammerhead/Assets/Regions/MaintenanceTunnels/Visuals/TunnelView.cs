@@ -4,10 +4,11 @@ using NetAF.Rendering;
 using NetAF.Targets.Console.Rendering;
 using NetAF.Utilities;
 using SSHammerhead.Assets.Regions.MaintenanceTunnels.Items;
+using System.Collections.Generic;
 
 namespace SSHammerhead.Assets.Regions.MaintenanceTunnels.Visuals
 {
-    internal class TunnelView(Room room, Size size, ConsoleRenderProperties properties) : IAssetTemplate<Visual>
+    internal class TunnelView(Room room, Size size, ConsoleRenderProperties properties) : IAssetTemplate<Animation>
     {
         #region StaticProperties
 
@@ -156,8 +157,9 @@ namespace SSHammerhead.Assets.Regions.MaintenanceTunnels.Visuals
         /// <param name="room">The room.</param>
         /// <param name="size">The size of the frame.</param>
         /// <param name="renderProperties">The render properties.</param>
+        /// <param name="drawKey">Whether to draw the key.</param>
         /// <returns>The builder.</returns>
-        private static GridVisualBuilder BuildVisual(Room room, Size size, ConsoleRenderProperties renderProperties)
+        private static GridVisualBuilder BuildVisual(Room room, Size size, ConsoleRenderProperties renderProperties, bool drawKey)
         {
             const int leftMargin = 2;
             var top = 5;
@@ -183,7 +185,7 @@ namespace SSHammerhead.Assets.Regions.MaintenanceTunnels.Visuals
             {
                 DrawSection(gridVisualBuilder, left, top, right, bottom, section, renderProperties.MainTextColor);
 
-                if (i == 2 && room.FindItem(PadlockKey.Name, out _))
+                if (i == 2 && drawKey)
                     DrawPadlockKey(gridVisualBuilder, size.Width / 2 - 5, bottom - 1, PadlockKeyColor);
 
                 left += section * 2;
@@ -202,11 +204,20 @@ namespace SSHammerhead.Assets.Regions.MaintenanceTunnels.Visuals
 
         #endregion
 
-        #region Implementation of IAssetTemplate<Visual>
+        #region Implementation of IAssetTemplate<Animation>
 
-        public Visual Instantiate()
+        public Animation Instantiate()
         {
-            return new Visual(string.Empty, string.Empty, BuildVisual(room, size, properties));
+            List<GridVisualBuilder> visuals = [];
+
+            var drawKey = room.FindItem(PadlockKey.Name, out _);
+
+            if (drawKey)
+                visuals.Add(BuildVisual(room, size, properties, true));
+
+            visuals.Add(BuildVisual(room, size, properties, false));
+
+            return new Animation(string.Empty, string.Empty, [..visuals], new AnimationOptions(AnimationOptions.Forever, 1));
         }
 
         #endregion

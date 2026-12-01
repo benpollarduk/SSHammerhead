@@ -64,8 +64,8 @@ namespace SSHammerhead.Targets.Console.FrameBuilders
                     gridStringBuilder.DrawWrapped("INVALID PASSWORD", leftMargin, lastY, availableWidth, properties.OptionColor, out _, out _);
                     break;
                 case LoginStage.StartMaintenance:
-                    cursorX = 36;
-                    gridStringBuilder.DrawWrapped("TYPE 'START' TO START MAINTENANCE", leftMargin, lastY, availableWidth, properties.OptionColor, out _, out _);
+                    cursorX = 37;
+                    gridStringBuilder.DrawWrapped("TYPE 'START' TO START MAINTENANCE:", leftMargin, lastY, availableWidth, properties.OptionColor, out _, out _);
                     break;
             }
 

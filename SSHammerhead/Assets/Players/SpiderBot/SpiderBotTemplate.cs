@@ -45,7 +45,7 @@ namespace SSHammerhead.Assets.Players.SpiderBot
                             shunt.IsPlayerVisible = true;
                     }
 
-                    g.ChangeMode(new VisualMode(new TunnelView(g.Overworld.CurrentRegion.CurrentRoom, g.Configuration.DisplaySize, SpiderBotRenderProperties.CreateRenderProperties()).Instantiate()));
+                    g.ChangeMode(new AnimationMode(new TunnelView(g.Overworld.CurrentRegion.CurrentRoom, g.Configuration.DisplaySize, SpiderBotRenderProperties.CreateRenderProperties()).Instantiate()));
                     return new Reaction(ReactionResult.GameModeChanged, string.Empty);
                 })
             ]);

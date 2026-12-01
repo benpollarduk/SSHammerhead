@@ -65,6 +65,9 @@ namespace SSHammerhead.WPF.Frames
         public event EventHandler<IFrame>? Updated;
 
         /// <inheritdoc/>
+        public event EventHandler<IFrame>? Finished;
+
+        /// <inheritdoc/>
         public void Render(IFramePresenter presenter)
         {
             builder.Clear();

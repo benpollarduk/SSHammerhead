@@ -60,9 +60,9 @@ internal class Program
         var builder = new GridStringBuilder();
         builder.Resize(actual);
 
-        builder.DrawWrapped("Warning!", 0, 1, actual.Width, AnsiColor.BrightYellow, out var _, out var lastY);
-        builder.DrawWrapped($"The current console window size ({actual.Width}x{actual.Height}) is smaller than the recommended size ({recommended.Width}x{recommended.Height}). Some content may not display correctly.", 0, lastY += 2, actual.Width, AnsiColor.White, out _, out lastY);
-        builder.DrawWrapped("Press 'Y' to resize now or any other key to continue without resizing.", 0, lastY += 2, actual.Width, AnsiColor.White, out _, out _);
+        builder.DrawWrapped("Warning!", 1, 2, actual.Width, AnsiColor.BrightYellow, out var _, out var lastY);
+        builder.DrawWrapped($"The current console window size ({actual.Width}x{actual.Height}) is smaller than the recommended size ({recommended.Width}x{recommended.Height}). Some content may not display correctly.", 1, lastY += 2, actual.Width - 2, AnsiColor.White, out _, out lastY);
+        builder.DrawWrapped("Press 'Y' to resize now or any other key to continue without resizing.", 1, lastY += 2, actual.Width, AnsiColor.White, out _, out _);
 
         var frame = new GridTextFrame(builder, 0, 0, false, AnsiColor.Black, AnsiColor.White);
         var output = frame.ToPresentableString();
