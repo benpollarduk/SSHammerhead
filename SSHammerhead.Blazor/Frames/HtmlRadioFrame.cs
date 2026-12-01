@@ -59,7 +59,10 @@ namespace SSHammerhead.Blazor.Frames
 
         /// <inheritdoc/>
         public event EventHandler<IFrame>? Updated;
-
+        
+        /// <inheritdoc/>
+        public event EventHandler<IFrame>? Finished;
+        
         /// <inheritdoc/>
         public void Render(IFramePresenter presenter)
         {
